@@ -6,6 +6,8 @@ An interactive worked example of a **Lorentz transformation**, built with Python
 
 Until publication, open the included `index.html` directly in your browser.
 
+**Finish hosting with Codex:** [Copy the computer-use deployment prompt](DEPLOY_WITH_CODEX.md). It walks through the existing repository's GitHub Pages settings and verifies the published presentation.
+
 Move the velocity slider to watch one event change coordinates in two spacetime diagrams. The matrix, multiplication steps, and spacetime interval update together. Choose **Worked example** to return to the clean numbers, then use the four explanation buttons or the left/right arrow keys to guide your talk. Full screen is available where supported.
 
 ## The worked example
@@ -48,11 +50,16 @@ Python computes 199 states from `−0.99c` to `+0.99c` in increments of `0.01c`.
 | `lorentz.py` | Reusable Lorentz boost and slider-state calculations |
 | `build.py` | Generate the standalone presentation |
 | `web/presentation.html` | Editable layout, styles, and display interactions |
+| `web/presentation.css` | Editorial styling, responsive layout, and print styles |
+| `web/diagram.js` | Shared-scale SVG plot geometry, inlined into the final page |
 | `index.html` | Generated presentation served by GitHub Pages |
 | `tests/test_lorentz.py` | Worked example, inverse, metric, and light-cone checks |
 | `PRESENTATION.md` | Presenter script and common questions |
+| `DEPLOY_WITH_CODEX.md` | Computer-use prompt to finish and verify GitHub Pages hosting |
 
 After editing the template or Python calculations, run `python build.py` and commit the regenerated `index.html`.
+
+The CSS and diagram code are also embedded by the build, so `index.html` stays self-contained. If Node.js is installed, run `node tests/test_diagram.cjs` after building for additional checks of every slider state's plot bounds, equal unit scales, and light-cone angles. Node.js is not required to build or use the presentation.
 
 ## GitHub Pages
 
