@@ -1,93 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="An interactive, Python-built worked example of the Lorentz transformation: two frames, one event, one invariant interval.">
-<meta name="theme-color" content="#f5f3ec">
-<title>Frame / Shift — A Lorentz transformation, worked out</title>
-<style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A worked Lorentz transformation with a velocity slider and two spacetime diagrams.">
+  <title>Lorentz transformation</title>
+  <style>
 __PRESENTATION_CSS__
-</style>
+  </style>
 </head>
 <body>
-<div class="shell">
-<header><div class="brand"><i class="brand-mark" aria-hidden="true"></i><div>FRAME<span>/</span>SHIFT</div></div><div class="course">Linear algebra in spacetime</div><div class="header-actions"><a class="source-link" href="https://github.com/UrielJMendoza/lorentz-transformation-visualizer" target="_blank" rel="noopener noreferrer">View source ↗</a><button class="button" id="fullscreen" type="button">Full screen ↗</button></div></header>
-<main>
-<section class="hero" aria-labelledby="title"><div><p class="eyebrow">The Lorentz transformation</p><h1>Same event.<br><em>A different frame.</em></h1></div><div class="hero-aside"><span class="mini-label">An experiment in perspective</span><p class="hero-copy">Change the observer’s speed. Watch space and time mix through a <strong>2 × 2 matrix</strong>—while one quantity stays the same.</p><div class="hero-meta"><span>01 event</span><span>02 observers</span><span>01 invariant</span></div></div></section>
-<div class="workspace">
-<section class="panel" aria-labelledby="diagram-title"><div class="panel-head"><span class="panel-title" id="diagram-title">Two views of one event</span><span class="mode-chip">r = (ct, x)</span></div><div class="plot-wrap"><div class="plot-labels"><div><strong>01 &nbsp; Lab frame S</strong><small>Fixed coordinates · event E</small></div><div><strong>02 &nbsp; Moving frame S′</strong><small>Same event · new coordinates</small></div></div><svg id="diagram" viewBox="0 0 680 324" role="img" aria-labelledby="svg-title svg-desc"><title id="svg-title">Spacetime coordinates in two frames</title><desc id="svg-desc">The lab event has x equals 3 and ct equals 5 light-seconds. In the moving frame its coordinates change with speed, along the same invariant hyperbola.</desc></svg></div><div class="plot-readouts"><div><span>ct <b>5.000</b> ls</span><span>x <b>3.000</b> ls</span></div><div><span>ct′ <b class="dynamic-ct">4.000</b> ls</span><span>x′ <b class="dynamic-x">0.000</b> ls</span></div></div><div class="legend"><span><i></i> Event from origin</span><span><i class="light"></i> Light cone: ct = ±x</span><span><i class="curve"></i> Interval: −ct² + x² = −16</span></div><div class="caption">Horizontal: space x. Vertical: time × c. <strong>Both plots share one scale.</strong> All coordinates are in light-seconds (ls).</div></section>
-<section class="panel control-panel" aria-labelledby="controls-title"><div class="control-top"><span class="section-label">Change your perspective</span><span class="experiment-number">EXPERIMENT 01</span></div><label class="section-label" id="controls-title" for="speed">Observer velocity · β = v/c</label><div class="speed-row"><output class="speed-value" id="speed-value" for="speed">+0.60 <small>c</small></output><span class="gamma-label">γ = <span id="gamma">1.250</span></span></div><input id="speed" type="range" min="-99" max="99" value="60" step="1" aria-describedby="speed-help"><div class="range-ends"><span>−0.99c</span><span>0</span><span>+0.99c</span></div><div class="presets" aria-label="Speed presets"><button class="preset" data-speed="0" aria-pressed="false" type="button">At rest</button><button class="preset" data-speed="60" aria-pressed="true" type="button">Worked example</button><button class="preset" data-speed="95" aria-pressed="false" type="button">Near light speed</button></div><p class="direction" id="speed-help">S′ moves in the +x direction relative to S.</p><hr class="rule"><div class="section-label">The frame change · r′ = Λr</div><div class="matrix-equation" aria-label="Lorentz matrix multiplied by the event vector gives the moving-frame coordinates"><div class="matrix" id="matrix"><span>1.250</span><span>−0.750</span><span>−0.750</span><span>1.250</span></div><div class="matrix vector"><span>5</span><span>3</span></div><span>=</span><div class="matrix vector result"><span id="ct-result">4.000</span><span id="x-result">0.000</span></div></div><div class="equation-key"><span>Λ(β)</span><span>(ct, x)</span><span>(ct′, x′) · ls</span></div><div class="invariant"><div><div class="section-label">Spacetime interval squared</div><strong id="interval">−16.000 ls²</strong></div><small>✓ Preserved</small></div><p class="sr-only" id="live-result" aria-live="polite" aria-atomic="true"></p></section>
-</div>
-<section class="walkthrough" aria-label="Step-by-step explanation"><nav class="steps-nav" aria-label="Worked example steps"><button class="step-button" data-step="0" aria-pressed="true" type="button"><span>01</span>Set the scene</button><button class="step-button" data-step="1" aria-pressed="false" type="button"><span>02</span>Build the matrix</button><button class="step-button" data-step="2" aria-pressed="false" type="button"><span>03</span>Multiply it out</button><button class="step-button" data-step="3" aria-pressed="false" type="button"><span>04</span>Find the invariant</button></nav>
-<article class="step-content" data-content="0"><h2>One flash. Two observers.</h2><p>A flash occurs 3 light-seconds from the lab origin, 5 seconds after the two observers pass each other. The moving observer travels at <span class="math-symbol">v = βc</span>.</p><div class="mathline">r = (ct, x) = (5, 3) ls &nbsp; → &nbsp; r′ = (<strong class="dynamic-ct">4.000</strong>, <strong class="dynamic-x">0.000</strong>) ls</div><p class="note">Multiplying time by c puts both coordinates in distance units. Since ct = 5 ls, t = 5 s. The frame origins coincide at t = t′ = 0.</p></article>
-<article class="step-content" data-content="1" hidden><h2>A frame change is a linear map.</h2><p>For S′ moving along the x-axis, combine space and time with a Lorentz boost. A negative velocity simply reverses the direction of the boost.</p><div class="mathline">γ = 1 / √(1 − β²) = <strong class="dynamic-gamma">1.250</strong></div><div class="mathline">Λ = γ <span style="white-space:nowrap">[ [1, −β], [−β, 1] ]</span> &nbsp; · &nbsp; det(Λ) = 1</div><p class="note">Vector order matters: the first row gives ct′, and the second row gives x′. This is a change of coordinates for the same event.</p></article>
-<article class="step-content" data-content="2" hidden><h2>Row by column. That’s the transformation.</h2><div class="mathline" id="ct-calculation">ct′ = 1.250 × 5 − 0.750 × 3 = <strong>4.000 ls</strong></div><div class="mathline" id="x-calculation">x′ = −0.750 × 5 + 1.250 × 3 = <strong>0.000 ls</strong></div><p id="interpretation">At 0.6c, the event occurs at the moving observer’s position: x′ = 0, at t′ = 4 seconds.</p><p class="note">Use “Worked example” to return to the clean numbers β = 0.6 and γ = 1.25. Other speeds update every calculation.</p></article>
-<article class="step-content" data-content="3" hidden><h2>Different coordinates. Exactly the same interval.</h2><div class="mathline">Lab: Δs² = −5² + 3² = <strong>−16 ls²</strong></div><div class="mathline" id="interval-calculation">Moving: Δs′² = −(4.000)² + (0.000)² = <strong>−16 ls²</strong></div><p>Linear algebra explains why: <span class="math-symbol">ΛᵀηΛ = η</span>, with <span class="math-symbol">η = diag(−1, 1)</span>. A Lorentz boost preserves this Minkowski inner product.</p><p class="note">The interval is measured from the shared origin to the event. Its negative square makes the separation timelike; the proper time is √16 ls / c = 4 s. The Euclidean length is not preserved.</p></article>
-</section>
-<div class="walk-footer"><span class="progress"><strong id="step-number">01</strong> / 04 &nbsp; <span id="step-name">Set the scene</span></span><span class="tag">← → to move through the explanation</span><button class="next" id="next-step" type="button">Build the matrix &nbsp; →</button></div>
-<details class="notes" id="presenter-notes"><summary>Presenter notes, derivation &amp; Python source</summary><div class="notes-content"><div><h3>A short presentation script</h3><ol><li>“An event is a point in spacetime. We package its coordinates into a vector.”</li><li>“Changing observers means multiplying that vector by a matrix. At 0.6c, γ is 1.25.”</li><li>“The same flash is at (5, 3) in the lab and (4, 0) in the moving frame. That means 4 seconds and zero distance from the moving observer.”</li><li>Move the speed slider: “Coordinates change, but the Minkowski interval remains −16. This is what the matrix preserves.”</li></ol><h3>Why the hyperbola?</h3><p>The event is timelike. Every observer’s coordinates lie on ct² − x² = 16, the upper branch for a future event. The dashed lines mark light rays. Equal scales on both plots keep those lines at 45 degrees.</p></div><div><h3>Deriving the 2 × 2 matrix</h3><p>Homogeneity gives a linear map. The moving origin x = vt must satisfy x′ = 0, so x′ = a(x − βct). Preserving the two light directions ct = ±x gives ct′ = a(ct − βx). Interval preservation then gives a²(1 − β²) = 1. Taking the positive, future-directed choice yields a = γ.</p><h3>What the matrix preserves</h3><p>With η = diag(−1, 1), rᵀηr = −(ct)² + x². Multiplying ΛᵀηΛ gives γ²(1 − β²)η = η. Applying the inverse boost Λ(−β) recovers the original coordinates. The y and z coordinates are unchanged by an x-direction boost.</p><h3>Built with Python. Opens anywhere.</h3><p><code>lorentz.py</code> computes all 199 velocity states. <code>python build.py</code> embeds them in this self-contained file. JavaScript selects the computed values and draws the diagrams. No internet connection, packages, or server are needed to present the downloaded HTML.</p><p>Reference: <a href="https://bohr.physics.berkeley.edu/classes/221/1112/notes/lorentz.pdf" target="_blank" rel="noopener noreferrer">UC Berkeley notes on Lorentz transformations</a>. See the repository’s README for run instructions and PRESENTATION.md for the full script.</p><p class="note">The scalar Δs² denotes the squared spacetime interval; conventions using the opposite metric reverse its sign, without changing the physics.</p></div></div></details>
-</main><footer><span>FRAME / SHIFT &nbsp; · &nbsp; Python × linear algebra</span><span>One event. Two frames. An invariant interval.</span></footer>
-</div>
-<script id="lorentz-data" type="application/json">__LORENTZ_STATES__</script>
-<script>
+  <main>
+    <header>
+      <h1>Lorentz transformation</h1>
+      <p>A flash occurs 3 light-seconds from the lab origin, 5 seconds after the observers pass each other. Where and when does the moving observer place the flash?</p>
+    </header>
+
+    <div class="controls">
+      <label for="speed">Velocity of the moving frame</label>
+      <div class="slider">
+        <input id="speed" type="range" min="-99" max="99" value="60" step="1">
+        <output for="speed" id="velocity">0.60c</output>
+      </div>
+      <button type="button" id="reset">Reset to 0.6c</button>
+    </div>
+
+    <div class="example">
+      <section aria-label="Spacetime diagrams">
+        <div class="plots" id="plots"></div>
+        <p class="caption">Both axes use light-seconds (ls). Dashed lines show light rays. The curve marks the same squared interval in each frame.</p>
+      </section>
+
+      <section class="calculation" aria-labelledby="calculation-heading">
+        <h2 id="calculation-heading">Calculation</h2>
+        <p class="factor">β = v/c = <span id="beta">0.60</span><br>
+          γ = 1/√(1 − β²) <span id="factor">= 1.25</span></p>
+        <div class="product" role="img" id="product" aria-label="Matrix applied to the event vector">
+          <span id="matrix" class="matrix"><span>1.25</span><span>−0.75</span><span>−0.75</span><span>1.25</span></span>
+          <span class="matrix vector"><span>5</span><span>3</span></span>
+          <span id="equals">=</span>
+          <span class="matrix vector" id="result"><span>4</span><span>0</span></span>
+        </div>
+        <p class="equations"><span id="time-row"></span><br><span id="space-row"></span></p>
+        <p id="meaning"></p>
+      </section>
+    </div>
+
+    <section class="interval" aria-labelledby="interval-heading">
+      <h2 id="interval-heading">Spacetime interval</h2>
+      <div>
+        <p class="interval-math">Δs² = −(ct)² + x² = −5² + 3² = −16 ls²</p>
+        <p class="interval-math" id="moving-interval"></p>
+        <p class="caption">Both observers measure the same squared interval from the shared origin to the flash.</p>
+      </div>
+    </section>
+  </main>
+
+  <script id="lorentz-data" type="application/json">__LORENTZ_STATES__</script>
+  <script>
 __DIAGRAM_JS__
-</script>
-<script>
-"use strict";
-const states = JSON.parse(document.getElementById('lorentz-data').textContent);
-const $ = id => document.getElementById(id);
-const speed = $('speed');
-const names = ['Set the scene', 'Build the matrix', 'Multiply it out', 'Find the invariant'];
-let currentStep = 0;
-const fmt = (value, digits=3) => (Math.abs(value) < 0.5 * 10**(-digits) ? 0 : value).toFixed(digits).replace('-', '−');
-const signed = value => (value >= 0 ? '+' : '−') + Math.abs(value).toFixed(2);
-const allText = (selector, value) => document.querySelectorAll(selector).forEach(el => el.textContent = value);
-function draw(state) {
-  $('diagram').innerHTML = diagramMarkup(state);
-}
-function update() {
-  const state=states[Number(speed.value)+99], beta=state.beta;
-  $('speed-value').innerHTML=`${signed(beta)} <small>c</small>`;
-  speed.setAttribute('aria-valuetext', `${signed(beta)} times the speed of light`);
-  $('gamma').textContent=fmt(state.gamma);
-  $('speed-help').textContent=beta===0?'S and S′ are at rest relative to each other.':`S′ moves in the ${beta>0?'+x':'−x'} direction relative to S.`;
-  const values=state.matrix.flat();
-  [...$('matrix').children].forEach((el,index)=>el.textContent=fmt(values[index]));
-  $('ct-result').textContent=fmt(state.ct_prime);$('x-result').textContent=fmt(state.x_prime);
-  $('interval').textContent=fmt(state.interval)+' ls²';
-  allText('.dynamic-ct',fmt(state.ct_prime));allText('.dynamic-x',fmt(state.x_prime));allText('.dynamic-gamma',fmt(state.gamma));
-  const cross=state.matrix[0][1], op=cross<0?'−':'+';
-  $('ct-calculation').innerHTML=`ct′ = ${fmt(state.gamma)} × 5 ${op} ${fmt(Math.abs(cross))} × 3 = <strong>${fmt(state.ct_prime)} ls</strong>`;
-  $('x-calculation').innerHTML=`x′ = ${cross<0?'−':''}${fmt(Math.abs(cross))} × 5 + ${fmt(state.gamma)} × 3 = <strong>${fmt(state.x_prime)} ls</strong>`;
-  $('interval-calculation').innerHTML=`Moving: Δs′² = −(${fmt(state.ct_prime)})² + (${fmt(state.x_prime)})² = <strong>−16 ls²</strong>`;
-  $('interpretation').textContent=beta===0.6?'At 0.6c, the event occurs at the moving observer’s position: x′ = 0, at t′ = 4 seconds.':`In S′, the flash occurs at x′ = ${fmt(state.x_prime)} light-seconds and t′ = ${fmt(state.ct_prime)} seconds.`;
-  document.querySelectorAll('[data-speed]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.speed)===Number(speed.value))));
-  $('live-result').textContent=`At beta ${beta}, gamma is ${fmt(state.gamma)}. ct prime is ${fmt(state.ct_prime)} and x prime is ${fmt(state.x_prime)} light-seconds. The squared interval remains minus 16 light-seconds squared.`;
-  draw(state);
-}
-function showStep(index) {
-  currentStep=(index+4)%4;
-  document.querySelectorAll('[data-content]').forEach(el=>el.hidden=Number(el.dataset.content)!==currentStep);
-  document.querySelectorAll('[data-step]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.step)===currentStep)));
-  $('step-number').textContent=String(currentStep+1).padStart(2,'0');$('step-name').textContent=names[currentStep];
-  $('next-step').textContent=(currentStep===3?'Back to the scene':names[currentStep+1])+'  →';
-}
-speed.addEventListener('input',update);
-document.querySelectorAll('[data-speed]').forEach(el=>el.addEventListener('click',()=>{speed.value=el.dataset.speed;update();}));
-document.querySelectorAll('[data-step]').forEach(el=>el.addEventListener('click',()=>showStep(Number(el.dataset.step))));
-$('next-step').addEventListener('click',()=>showStep(currentStep+1));
-document.addEventListener('keydown',event=>{
-  if(event.target.closest('input,button,a,summary,textarea,select,[contenteditable="true"]')||event.altKey||event.ctrlKey||event.metaKey)return;
-  if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();showStep(currentStep+(event.key==='ArrowRight'?1:-1));}
-});
-if(!document.fullscreenEnabled){$('fullscreen').hidden=true;}
-$('fullscreen').addEventListener('click',async()=>{
-  try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}
-  catch{ $('fullscreen').textContent='Use browser full screen'; }
-});
-document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Exit full screen ↙':'Full screen ↗';});
-update();
-</script>
+  </script>
+  <script>
+    "use strict";
+    const states = JSON.parse(document.getElementById("lorentz-data").textContent);
+    const slider = document.getElementById("speed");
+
+    function display(value) {
+      return Number(value.toFixed(3)).toString().replace("-", "−");
+    }
+
+    function write(id, text) {
+      document.getElementById(id).textContent = text;
+    }
+
+    function update() {
+      const state = states[Number(slider.value) - Number(slider.min)];
+      const { beta, gamma, ct_prime, x_prime } = state;
+      const betaText = beta.toFixed(2).replace("-", "−");
+      const time = display(ct_prime);
+      const position = display(x_prime);
+      const entries = state.matrix.flat();
+      const values = [...entries, ct_prime, x_prime];
+      const rounded = values.some(value => Math.abs(value - Number(value.toFixed(3))) > 1e-10);
+      const equals = rounded ? "≈" : "=";
+
+      write("velocity", betaText + "c");
+      slider.setAttribute("aria-valuetext", betaText + " times the speed of light");
+      write("beta", betaText);
+      write("factor", equals + " " + display(gamma));
+      document.getElementById("plots").innerHTML = diagramMarkup(state);
+
+      const cells = document.getElementById("matrix").children;
+      entries.forEach((entry, index) => { cells[index].textContent = display(entry); });
+      const result = document.getElementById("result").children;
+      result[0].textContent = time;
+      result[1].textContent = position;
+      write("equals", equals);
+      document.getElementById("product").setAttribute("aria-label",
+        "Matrix rows " + entries.slice(0, 2).map(display).join(", ") + " and " +
+        entries.slice(2).map(display).join(", ") + " times the column vector 5, 3 gives " +
+        time + ", " + position + " light-seconds, to the precision shown.");
+
+      const sign = beta < 0 ? "+" : "−";
+      const magnitude = display(Math.abs(beta));
+      write("time-row", "ct′ = γ(5 " + sign + " " + magnitude + " × 3) " + equals + " " + time + " ls");
+      write("space-row", "x′ = γ(3 " + sign + " " + magnitude + " × 5) " + equals + " " + position + " ls");
+      write("meaning", beta === 0.6
+        ? "The flash occurs at the moving observer’s position when their clock reads 4 seconds."
+        : "In the moving frame the flash occurs at t′ = " + time + " s and x′ = " + position + " ls.");
+      write("moving-interval", "Δs′² = −(" + time + ")² + (" + position + ")² " + equals +
+        " " + display(state.interval) + " ls²");
+    }
+
+    slider.addEventListener("input", update);
+    document.getElementById("reset").addEventListener("click", () => {
+      slider.value = slider.defaultValue;
+      update();
+    });
+    update();
+  </script>
 </body>
 </html>

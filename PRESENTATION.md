@@ -1,6 +1,6 @@
 # A 3–5 minute presentation
 
-Before starting, open the live page or the downloaded `index.html`. Choose **Worked example**, select **Set the scene**, and enter full screen if helpful.
+Before starting, open the live page or the downloaded `index.html`. Click **Reset to 0.6c** before the talk.
 
 ## 1. Set the scene — about 45 seconds
 
@@ -12,7 +12,7 @@ Before starting, open the live page or the downloaded `index.html`. Choose **Wor
 
 ## 2. Build the matrix — about 45 seconds
 
-Select **Build the matrix**.
+Point to γ and the matrix under **Calculation**.
 
 “Linear algebra lets us express the frame change as r′ = Λr. Here β = v/c = 0.6 and γ = 1/√(1 − β²) = 1.25. Our vector order is time first, then space.
 
@@ -20,7 +20,7 @@ Select **Build the matrix**.
 
 ## 3. Multiply it out — about 60 seconds
 
-Select **Multiply it out**.
+Read the two equations immediately below the matrix.
 
 “Multiply each row by the event vector. The first row gives ct′ = 1.25 × 5 − 0.75 × 3 = 4 light-seconds. That corresponds to t′ = 4 seconds.
 
@@ -30,7 +30,7 @@ Select **Multiply it out**.
 
 ## 4. Find the invariant — about 60 seconds
 
-Select **Find the invariant**, then gently move the velocity slider.
+Point to **Spacetime interval**, then move the velocity slider.
 
 “Although the coordinates change, the squared spacetime interval does not. With our sign convention it is −(ct)² + x². In the lab that is −25 + 9 = −16. In the moving frame it is −16 + 0 = −16.
 
@@ -38,7 +38,7 @@ Select **Find the invariant**, then gently move the velocity slider.
 
 “In linear algebra terms, ΛᵀηΛ = η, where η is the diagonal matrix with entries −1 and 1. The transformation preserves the Minkowski inner product. It does not preserve the Euclidean length of our vector.”
 
-Return to **Worked example** to finish.
+Click **Reset to 0.6c** to return to the example.
 
 ## Questions you may get
 
