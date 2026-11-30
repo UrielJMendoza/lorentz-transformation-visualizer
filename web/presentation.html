@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A worked Lorentz transformation with a velocity slider and two spacetime diagrams.">
-  <title>Lorentz transformation</title>
+  <meta name="description" content="Maya is on the platform. Leo is on the train. Use a Lorentz transformation to find when a trackside signal flashes in each frame.">
+  <title>The train and the signal · Lorentz transformation</title>
   <style>
 __PRESENTATION_CSS__
   </style>
@@ -12,12 +12,13 @@ __PRESENTATION_CSS__
 <body>
   <main>
     <header>
-      <h1>Lorentz transformation</h1>
-      <p>A flash occurs 3 light-seconds from the lab origin, 5 seconds after the observers pass each other. Where and when does the moving observer place the flash?</p>
+      <h1>The train and the signal</h1>
+      <p>Maya stands on the platform. When Leo’s seat lines up with her, they set their watches to zero.
+        In Maya’s frame, a signal 3 light-seconds to her right flashes at 5 seconds.</p>
     </header>
 
     <div class="controls">
-      <label for="speed">Velocity of the moving frame</label>
+      <label for="speed">Train velocity</label>
       <div class="slider">
         <input id="speed" type="range" min="-99" max="99" value="60" step="1">
         <output for="speed" id="velocity">0.60c</output>
@@ -28,32 +29,29 @@ __PRESENTATION_CSS__
     <div class="example">
       <section aria-label="Spacetime diagrams">
         <div class="plots" id="plots"></div>
-        <p class="caption">Both axes use light-seconds (ls). Dashed lines show light rays. The curve marks the same squared interval in each frame.</p>
+        <p class="caption">Horizontal is distance. Vertical is time × c. The dashed diagonals show how far light travels in either direction.</p>
       </section>
 
       <section class="calculation" aria-labelledby="calculation-heading">
-        <h2 id="calculation-heading">Calculation</h2>
-        <p class="factor">β = v/c = <span id="beta">0.60</span><br>
-          γ = 1/√(1 − β²) <span id="factor">= 1.25</span></p>
+        <h2 id="calculation-heading">Leo’s answer</h2>
+        <p id="meaning">Leo is right beside the signal when it flashes. His watch reads 4 seconds.</p>
+        <p class="matrix-label">Lorentz transformation</p>
         <div class="product" role="img" id="product" aria-label="Matrix applied to the event vector">
           <span id="matrix" class="matrix"><span>1.25</span><span>−0.75</span><span>−0.75</span><span>1.25</span></span>
           <span class="matrix vector"><span>5</span><span>3</span></span>
           <span id="equals">=</span>
           <span class="matrix vector" id="result"><span>4</span><span>0</span></span>
         </div>
-        <p class="equations"><span id="time-row"></span><br><span id="space-row"></span></p>
-        <p id="meaning"></p>
+        <details>
+          <summary>Show the calculation</summary>
+          <p class="factor">β = v/c = <span id="beta">0.60</span><br>
+            γ = 1/√(1 − β²) <span id="factor">= 1.25</span></p>
+          <p class="equations"><span id="time-row"></span><br><span id="space-row"></span></p>
+          <p class="matrix-label">Squared interval from the platform meeting to the flash</p>
+          <p class="equations">Maya: −5² + 3² = −16 ls²<br>Leo: <span id="moving-interval"></span></p>
+        </details>
       </section>
     </div>
-
-    <section class="interval" aria-labelledby="interval-heading">
-      <h2 id="interval-heading">Spacetime interval</h2>
-      <div>
-        <p class="interval-math">Δs² = −(ct)² + x² = −5² + 3² = −16 ls²</p>
-        <p class="interval-math" id="moving-interval"></p>
-        <p class="caption">Both observers measure the same squared interval from the shared origin to the flash.</p>
-      </div>
-    </section>
   </main>
 
   <script id="lorentz-data" type="application/json">__LORENTZ_STATES__</script>
@@ -105,10 +103,13 @@ __DIAGRAM_JS__
       const magnitude = display(Math.abs(beta));
       write("time-row", "ct′ = γ(5 " + sign + " " + magnitude + " × 3) " + equals + " " + time + " ls");
       write("space-row", "x′ = γ(3 " + sign + " " + magnitude + " × 5) " + equals + " " + position + " ls");
-      write("meaning", beta === 0.6
-        ? "The flash occurs at the moving observer’s position when their clock reads 4 seconds."
-        : "In the moving frame the flash occurs at t′ = " + time + " s and x′ = " + position + " ls.");
-      write("moving-interval", "Δs′² = −(" + time + ")² + (" + position + ")² " + equals +
+      const side = x_prime > 0 ? "right" : "left";
+      const distance = display(Math.abs(x_prime));
+      const unit = distance === "1" ? "light-second" : "light-seconds";
+      write("meaning", x_prime === 0
+        ? "Leo is right beside the signal when it flashes. His watch reads " + time + " seconds."
+        : "In Leo’s frame, the signal flashes at " + time + " seconds, " + distance + " " + unit + " to his " + side + ".");
+      write("moving-interval", "−(" + time + ")² + (" + position + ")² " + equals +
         " " + display(state.interval) + " ls²");
     }
 

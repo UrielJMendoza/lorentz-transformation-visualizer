@@ -2,7 +2,7 @@
 
 [Open the presentation](https://urieljmendoza.github.io/lorentz-transformation-visualizer/)
 
-A flash has lab coordinates (ct, x) = (5, 3) light-seconds. At a relative velocity of 0.6c, its coordinates in the moving frame are (4, 0). The slider updates both plots, the matrix calculation, and the squared spacetime interval.
+Maya is on the platform and Leo is on the train. A trackside signal flashes at (ct, x) = (5, 3) light-seconds in Maya’s frame. With the train at 0.6c, Leo is beside the signal when his watch reads 4 seconds. Move the slider to change the train’s velocity or open **Show the calculation** to see the arithmetic.
 
 Open `index.html` in a browser to present offline. [Presenter notes](PRESENTATION.md)
 

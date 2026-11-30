@@ -20,7 +20,7 @@ function diagramMarkup(state) {
   let markup = '';
   const views = [[3, 5, '#000', 'x', 'ct'], [state.x_prime, state.ct_prime, '#000', 'x′', 'ct′']];
   views.forEach(([x, time, color, xLabel, timeLabel], index) => {
-    const label = index === 0 ? 'Lab frame' : 'Moving frame';
+    const label = index === 0 ? 'Maya on the platform' : 'Leo on the train';
     const coordinates = '(' + timeLabel + ', ' + xLabel + ') = (' +
       Number(time.toFixed(3)) + ', ' + Number(x.toFixed(3)) + ') ls';
     markup += `<figure><figcaption>${label}<span class="coordinates">${coordinates.replaceAll('-', '−')}</span></figcaption>`;
@@ -47,18 +47,10 @@ function diagramMarkup(state) {
     for (const direction of [-1, 1]) {
       markup += `<line class="light-ray" x1="${px(0)}" y1="${py(0)}" x2="${px(direction*rayEnd)}" y2="${py(rayEnd)}" stroke="#777" stroke-dasharray="5 5" opacity=".75"/>`;
     }
-    const limit = Math.min(xHalf, Math.sqrt(timeMax*timeMax-16));
-    let curve = '';
-    for (let k = 0; k <= 180; k++) {
-      const xx = -limit + k/180*2*limit;
-      curve += `${k ? 'L' : 'M'}${px(xx).toFixed(3)},${py(Math.sqrt(xx*xx+16)).toFixed(3)}`;
-    }
-    markup += `<path d="${curve}" fill="none" stroke="#555" stroke-width="1.8"/>`;
-    markup += line(px(0), py(0), px(x), py(time), color, 'stroke-width="2.2"');
     markup += line(px(x), py(time), px(x), py(0), color, 'stroke-dasharray="3 4" opacity=".45"');
     markup += line(px(x), py(time), px(0), py(time), color, 'stroke-dasharray="3 4" opacity=".45"');
     markup += `<circle class="event-point" cx="${px(x)}" cy="${py(time)}" r="5" fill="${color}" stroke="#fff" stroke-width="2"/>`;
-    markup += text(Math.min(px(xHalf)-27, Math.max(px(-xHalf)+27, px(x))), py(time)-19, 'E', color, 13);
+    markup += text(Math.min(px(xHalf)-27, Math.max(px(-xHalf)+27, px(x))), py(time)-12, 'Flash', color, 12);
     markup += '</svg></figure>';
   });
   return markup;
